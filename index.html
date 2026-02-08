@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" data-reduce-motion="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#ff5fa2" />
+  <title>Happy Valentine’s, Paney 🌷</title>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div class="bg-animated" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- Background floating petals/hearts -->
+  <canvas id="petals" aria-hidden="true"></canvas>
+
+  <!-- Confetti hearts for surprise -->
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- Sticky mini nav -->
+  <nav class="nav" aria-label="Mini navigation">
+    <div class="links" role="navigation">
+      <a href="#paney" aria-label="Go to Paney section">Paney 💗</a>
+
+      <!-- ✅ Swapped order: Reasons comes BEFORE Memories -->
+      <a href="#reasons" aria-label="Go to reasons section">Reasons</a>
+      <a href="#memories" aria-label="Go to memories section">Memories</a>
+
+      <a href="#bouquet" aria-label="Go to bouquet section">Bouquet</a>
+      <a href="#promise" aria-label="Go to promise section">Promise</a>
+      <a href="#forever" aria-label="Go to forever section">Forever</a>
+    </div>
+
+    <div class="controls">
+      <label class="toggle" title="Reduce motion (also respects prefers-reduced-motion)">
+        <span>Disable animations</span>
+        <input id="motionToggle" type="checkbox" aria-label="Disable animations / reduce motion">
+      </label>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <header id="paney" class="hero reveal" tabindex="-1" aria-label="Happy Valentine’s hero section">
+      <svg class="spark" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="sparkG" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4fa7" stop-opacity=".9"/>
+            <stop offset="1" stop-color="#d8b35f" stop-opacity=".9"/>
+          </linearGradient>
+        </defs>
+        <g fill="none" stroke="url(#sparkG)" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+          <path d="M105 20 l8 26 26 8-26 8-8 26-8-26-26-8 26-8z"/>
+          <path d="M60 90 l6 18 18 6-18 6-6 18-6-18-18-6 18-6z" opacity=".7"/>
+          <path d="M140 98 l5 14 14 5-14 5-5 14-5-14-14-5 14-5z" opacity=".75"/>
+          <path d="M100 120 c-18 2-26 10-28 22 c12-10 26-12 38-2 c10 9 24 9 36-1 c-4-14-18-22-46-19z" opacity=".45"/>
+        </g>
+      </svg>
+
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">🌷 A little page made for <span class="highlight" id="nickKicker">Paney</span></span>
+          <h1>
+            Happy Valentine’s,
+            <span class="title-accent" id="nickTitle">Paney</span> 🌷
+          </h1>
+          <p class="lead">
+            A love letter you can scroll soft as petals, bright as laughter, and always finding its way back to <span class="highlight">you</span>.
+          </p>
+
+          <p class="poem" aria-label="Poetic line">
+            If love had a signature, it would look like <em id="nickPoem">Paney</em>—<br>
+            gentle in the details, radiant in the quiet moments,<br>
+            and unforgettable in every room you enter.
+          </p>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" type="button" data-scroll="#intro" aria-label="Scroll to the letter">
+              Start the letter ✨
+            </button>
+            <button class="btn" type="button" id="surpriseBtn" aria-label="Open your surprise">
+              Open your surprise 🎁
+            </button>
+          </div>
+
+        </div>
+
+        <div class="hero-card" aria-label="Short dedication card">
+          <h3 style="margin:0 0 8px;">For Paney, always.</h3>
+          <p class="small">
+            This page is a small way of saying: I notice you. I admire you.
+          </p>
+          <div class="divider"></div>
+          <p class="small" style="margin-top:12px;">
+            Today, tomorrow, and all the little ordinary days in between—<span class="highlight">Always you, Paney.</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Decorative corner petals -->
+      <svg class="corner-petals" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="cpG" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff4fa7" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#d8b35f" stop-opacity=".35"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#cpG)" opacity=".9">
+          <path d="M180 30c-28 4-44 26-38 52c28-2 44-24 38-52z"/>
+          <path d="M214 70c-28 2-44 22-40 48c28-1 44-21 40-48z" opacity=".75"/>
+          <path d="M170 94c-22 6-30 28-22 48c22-6 30-28 22-48z" opacity=".6"/>
+          <circle cx="196" cy="112" r="6" fill="#ff7bbf" opacity=".6"/>
+        </g>
+      </svg>
+    </header>
+
+    <!-- INTRO LETTER -->
+    <section id="intro" class="reveal" tabindex="-1" aria-label="Intro letter">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">A letter, from me to you 💌</span>
+        <h2>Hi, <span class="title-accent" id="nickIntro">Paney</span>.</h2>
+        <p>
+          I wanted to write you something you could <span class="highlight">keep</span> not just read once and forget.
+         “I’m still amazed you’re real.”
+        </p>
+        <p>
+          Loving you feels like learning a new kind of calm. You make the world softer without making it smaller,
+          brighter without being loud about it. And when you smile, especially the kind that starts small and then takes over—
+          it feels like the day remembers how to be kind.
+        </p>
+          <p>
+          Gusto ko lang mag sorry sa lahat lahat, Sana magcross man ulit saato an universe. Sana kita man gihapon. IKAW LANG ALWAYS!
+          PADABA KO IKAW PERMI! TAKE CARE ALWAYS!
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="small" style="margin-top:14px;">
+          Scroll on. I saved the sweetest parts for the sections that feel like us.
+        </p>
+      </div>
+
+      <!-- Decorative corner petals -->
+      <svg class="corner-petals bottom-left" viewBox="0 0 240 240" aria-hidden="true">
+        <defs>
+          <linearGradient id="cpG2" x1="0" x2="1">
+            <stop offset="0" stop-color="#ff7bbf" stop-opacity=".45"/>
+            <stop offset="1" stop-color="#d8b35f" stop-opacity=".30"/>
+          </linearGradient>
+        </defs>
+        <g fill="url(#cpG2)" opacity=".95">
+          <path d="M54 200c30-6 46-28 38-54c-30 4-46 26-38 54z"/>
+          <path d="M20 160c30-2 46-22 40-48c-30 1-46 21-40 48z" opacity=".75"/>
+          <path d="M64 140c22-6 30-28 22-48c-22 6-30 28-22 48z" opacity=".6"/>
+          <circle cx="48" cy="126" r="6" fill="#ff4fa7" opacity=".5"/>
+        </g>
+      </svg>
+    </section>
+
+    <!-- REASONS -->
+    <section id="reasons" class="reveal" tabindex="-1" aria-label="What I adore about you">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">What I adore about you ✨</span>
+        <h2>Paney, here are the reasons my heart keeps saying “yes.”</h2>
+        <p>
+          Not the generic kind. The real ones. The everyday, unmistakable you.
+          The kind of reasons that show up in how you speak, how you care, how you exist.
+        </p>
+
+        <ul class="reasons">
+          <li><div class="reason-line"><span class="num">1</span><div class="reason-text">Sobrang maalaga ka, especially when i needed it</div></div></li>
+          <li><div class="reason-line"><span class="num">2</span><div class="reason-text">You make people feel seen. Even your small questions feel like care.</div></div></li>
+          <li><div class="reason-line"><span class="num">3</span><div class="reason-text">Your smile is naiiba from other, it gives me comfort.</div></div></li>
+          <li><div class="reason-line"><span class="num">4</span><div class="reason-text">You’re thoughtful in the details the way you remember, the way you try, the way you show up.</div></div></li>
+          <li><div class="reason-line"><span class="num">5</span><div class="reason-text">Sobrang padaba mo ako</div></div></li>
+          <li><div class="reason-line"><span class="num">6</span><div class="reason-text">Super na appreciate mo maski little things.</div></div></li>
+          <li><div class="reason-line"><span class="num">7</span><div class="reason-text">You’re warm without trying. Being with you feels like home.</div></div></li>
+          <li><div class="reason-line"><span class="num">8</span><div class="reason-text">Di mo ako pinababayaan maski sa diin ma na sitwasyon, maski ikaw mayon man san mga problems.</div></div></li>
+          <li><div class="reason-line"><span class="num">9</span><div class="reason-text">You’re beautiful in a way that doesn’t fade, because it’s built into who you are.</div></div></li>
+          <li><div class="reason-line"><span class="num">10</span><div class="reason-text">You make ordinary moments feel special. Paney, you’re my favorite “normal day.”</div></div></li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <p class="small" style="margin-top:14px;">
+          If I wrote every reason, we’d be scrolling until next Valentine’s.  
+      </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section id="memories" class="reveal" tabindex="-1" aria-label="Our memories photo section">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">Our memories 📸</span>
+        <h2>Little snapshots.</h2>
+        <p>
+          I wrote captions that feel like the kind of moments I want to keep repeating with you, Paney.
+        </p>
+
+        <div class="grid" role="list" aria-label="Photo cards">
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image1.jpg" alt="Memory photo 1 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">Yaa an picture na senend ko, hinimo ko na pang 1st move.</p>
+                <p class="cap-sub">I remember thinking: "Mareply kaya siya?"</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image2.jpg" alt="Memory photo 2 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">1st picture na senend mo saako</p>
+                <p class="cap-sub">Di ko ma explain an kilig ko san time na nag send ka pic kay di ko inaasahan</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image3.jpg" alt="Memory photo 3 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">1st tambay na kita lang</p>
+                <p class="cap-sub">Una kala ko dire kita maistoryahan kay marawayon ako, then dire ta nalang namamalayan na daghanon na an naistorya ta haha.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image4.jpg" alt="Memory photo 4 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">1st picture sa iphone(kay kylde pa ya)</p>
+                <p class="cap-sub">Super miss ko na an time na yaa
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image5.jpg" alt="Memory photo 5 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">Tutorial mo ya mag motor</p>
+                <p class="cap-sub">Super saya mag spend san time with you, dire namamalayan an oras, an init, everything.
+                </p>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="col-6" role="listitem">
+            <figure class="photo">
+              <div class="frame">
+                <img src="image6.jpg" alt="Memory photo 6 placeholder" loading="lazy" />
+              </div>
+              <figcaption>
+                <p class="cap-title">My personal favorite picture of US(dire in AI)</p>
+                <p class="cap-sub">with the signiture hand sign, i miss youu bb :((</p>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOUQUET -->
+    <section id="bouquet" class="reveal" tabindex="-1" aria-label="A bouquet for you">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">A bouquet for you 💐</span>
+        <h2>Because Paney deserves flowers that never wilt.</h2>
+        <p>
+          A little animated bouquet.
+          If motion is disabled, it becomes still.
+        
+        </p>
+
+        <div class="bouquet-wrap">
+          <div class="bouquet-card" aria-label="Bouquet illustration">
+            <svg class="bouquet-svg" viewBox="0 0 520 420" role="img" aria-label="Bouquet illustration with roses and ribbons">
+              <defs>
+                <linearGradient id="bG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff4fa7" stop-opacity="0.95"/>
+                  <stop offset="0.55" stop-color="#ff9ecb" stop-opacity="0.92"/>
+                  <stop offset="1" stop-color="#d8b35f" stop-opacity="0.55"/>
+                </linearGradient>
+                <linearGradient id="leafG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2fbf86" stop-opacity="0.65"/>
+                  <stop offset="1" stop-color="#1aa06d" stop-opacity="0.55"/>
+                </linearGradient>
+                <linearGradient id="wrapG" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.9"/>
+                  <stop offset="1" stop-color="#ffe8f3" stop-opacity="0.75"/>
+                </linearGradient>
+                <linearGradient id="ribbonG" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#ff3a78" stop-opacity="0.92"/>
+                  <stop offset="1" stop-color="#ff7bbf" stop-opacity="0.88"/>
+                </linearGradient>
+              </defs>
+
+              <g opacity="0.35">
+                <circle cx="68" cy="70" r="3.5" fill="#d8b35f"/>
+                <circle cx="120" cy="40" r="2.8" fill="#ff4fa7"/>
+                <circle cx="446" cy="80" r="3.2" fill="#d8b35f"/>
+                <circle cx="410" cy="42" r="2.6" fill="#ff4fa7"/>
+                <circle cx="470" cy="140" r="2.4" fill="#ff7bbf"/>
+              </g>
+
+              <g class="stem-sway" style="transform-box: fill-box;">
+                <path d="M245 320 C 235 270, 210 210, 180 150" fill="none" stroke="url(#leafG)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <g class="stem-sway delay1" style="transform-box: fill-box;">
+                <path d="M260 328 C 268 275, 292 210, 320 150" fill="none" stroke="url(#leafG)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+              </g>
+              <g class="stem-sway delay2" style="transform-box: fill-box;">
+                <path d="M252 330 C 245 280, 250 210, 250 140" fill="none" stroke="url(#leafG)" stroke-width="10" stroke-linecap="round" opacity=".7"/>
+              </g>
+
+              <g opacity=".85">
+                <path d="M210 230 c-40 -10 -60 18 -56 42 c34 14 68 -2 56 -42z" fill="url(#leafG)"/>
+                <path d="M320 230 c40 -10 60 18 56 42 c-34 14 -68 -2 -56 -42z" fill="url(#leafG)"/>
+                <path d="M250 210 c-32 -18 -56 4 -56 26 c28 18 54 10 56 -26z" fill="url(#leafG)" opacity=".7"/>
+              </g>
+
+              <g class="petal-float" style="transform-box: fill-box;">
+                <g transform="translate(160 130)">
+                  <path d="M0 46 c18 10 44 10 62 0 c12 -10 12 -30 0 -42 c-18 -18 -44 -18 -62 0 c-12 12 -12 32 0 42z" fill="url(#bG)" opacity=".92"/>
+                  <path d="M14 46 c12 7 28 7 40 0 c8 -7 8 -20 0 -28 c-12 -12 -28 -12 -40 0 c-8 8 -8 21 0 28z" fill="#fff" opacity=".25"/>
+                  <circle cx="31" cy="26" r="5.2" fill="#d8b35f" opacity=".55"/>
+                </g>
+              </g>
+
+              <g class="petal-float delay1" style="transform-box: fill-box;">
+                <g transform="translate(226 92)">
+                  <path d="M0 58 c20 12 50 12 70 0 c14 -12 14 -36 0 -50 c-20 -20 -50 -20 -70 0 c-14 14 -14 38 0 50z" fill="url(#bG)" opacity=".96"/>
+                  <path d="M16 58 c14 9 34 9 48 0 c10 -9 10 -26 0 -36 c-14 -14 -34 -14 -48 0 c-10 10 -10 27 0 36z" fill="#fff" opacity=".22"/>
+                  <circle cx="35" cy="32" r="5.8" fill="#d8b35f" opacity=".55"/>
+                </g>
+              </g>
+
+              <g class="petal-float delay2" style="transform-box: fill-box;">
+                <g transform="translate(320 132)">
+                  <path d="M0 46 c18 10 44 10 62 0 c12 -10 12 -30 0 -42 c-18 -18 -44 -18 -62 0 c-12 12 -12 32 0 42z" fill="url(#bG)" opacity=".92"/>
+                  <path d="M14 46 c12 7 28 7 40 0 c8 -7 8 -20 0 -28 c-12 -12 -28 -12 -40 0 c-8 8 -8 21 0 28z" fill="#fff" opacity=".25"/>
+                  <circle cx="31" cy="26" r="5.2" fill="#d8b35f" opacity=".55"/>
+                </g>
+              </g>
+
+              <g class="petal-float delay3" style="transform-box: fill-box;">
+                <g transform="translate(110 96)" opacity=".92">
+                  <path d="M44 28c-8 0-14-6-14-14S36 0 44 0s14 6 14 14-6 14-14 14z" fill="#ff7bbf"/>
+                  <path d="M44 78c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14z" fill="#ff7bbf"/>
+                  <path d="M16 52c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14z" fill="#ff9ecb"/>
+                  <path d="M72 52c-8 0-14-6-14-14s6-14 14-14 14 6 14 14-6 14-14 14z" fill="#ff9ecb"/>
+                  <circle cx="44" cy="38" r="8" fill="#d8b35f" opacity=".6"/>
+                </g>
+              </g>
+
+              <path d="M150 190 C 140 320, 180 375, 260 395 C 340 375, 380 320, 370 190
+                       C 350 210, 310 230, 260 230 C 210 230, 170 210, 150 190z"
+                    fill="url(#wrapG)" opacity=".95" stroke="rgba(255,255,255,.55)" stroke-width="2"/>
+
+              <g opacity=".95">
+                <path d="M196 300 C 220 280, 240 275, 260 275 C 280 275, 300 280, 324 300
+                         C 306 320, 288 330, 260 330 C 232 330, 214 320, 196 300z"
+                      fill="url(#ribbonG)" stroke="rgba(255,255,255,.45)" stroke-width="1.5"/>
+                <path d="M222 300 C 210 330, 205 360, 216 386 C 242 360, 252 330, 248 304z"
+                      fill="url(#ribbonG)" opacity=".85"/>
+                <path d="M298 300 C 310 330, 315 360, 304 386 C 278 360, 268 330, 272 304z"
+                      fill="url(#ribbonG)" opacity=".85"/>
+                <circle cx="260" cy="300" r="9" fill="#d8b35f" opacity=".6"/>
+              </g>
+
+              <text x="260" y="360" text-anchor="middle" font-family="ui-serif, Georgia, serif" font-size="18" fill="rgba(43,13,27,.72)">
+                for Paney
+              </text>
+            </svg>
+          </div>
+
+          <div class="card card-pad" aria-label="Bouquet message">
+            <h3 class="card-title">A bouquet, and a reminder.</h3>
+            <p class="small">
+              Paney, I’d bring you flowers every day if I could.
+              But even more than flowers, I want to bring you <span class="highlight">peace</span>,
+              <span class="highlight">laughter</span>, and the feeling that you’re deeply loved.
+            </p>
+            <p class="small" style="margin-top:10px;">
+              So here’s a bouquet that doesn’t wilt and a promise that doesn’t fade.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROMISE -->
+    <section id="promise" class="reveal" tabindex="-1" aria-label="My promise section">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">My promise 🤍</span>
+        <h2>Paney, here’s what I’ll always try to be for you.</h2>
+        <p>
+          Not perfect. But consistent. Real. The kind of love that feels safe on tired days and bright on good ones.
+        </p>
+
+        <div class="grid">
+          <div class="col-4">
+            <div class="card card-pad">
+              <h3 class="card-title">I’ll be steady.</h3>
+              <p class="small">
+                I’ll show up especially when it matters. You’ll never have to wonder if I’m on your side.
+              </p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="card card-pad">
+              <h3 class="card-title">I’ll be gentle.</h3>
+              <p class="small">
+                In my words, my tone, my choices. Your heart is precious to me, Paney and I’ll treat it that way.
+              </p>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="card card-pad">
+              <h3 class="card-title">I’ll keep choosing you.</h3>
+              <p class="small">
+                In the fun days, the busy days, and the quiet days my love won’t be seasonal. It’ll be yours.
+              </p>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="card card-pad">
+              <h3 class="card-title">And I’ll keep learning you.</h3>
+              <p class="small">
+                Because you’re not a “once understood” kind of person, you’re a lifetime of discovery.
+                I want to know what makes you feel safe, what makes you feel brave, and what makes you feel adored.
+                I want to love you in the ways you actually <span class="highlight">feel</span> loved.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <p class="small" style="margin-top:14px;">
+          If you ever need a reminder: I’m here. I’m yours. I’m not going anywhere, Paney.
+        </p>
+      </div>
+    </section>
+
+    <!-- FOREVER / CLOSING -->
+    <section id="forever" class="reveal" tabindex="-1" aria-label="Final closing letter">
+      <div class="floral" aria-hidden="true"></div>
+      <div class="section-inner">
+        <span class="kicker">Forever ♾️</span>
+        <h2>Paney, my favorite place is with you.</h2>
+        <p>
+          Thank you for being the kind of love that feels <span class="highlight">alive</span> warm, thoughtful, and real.
+          Thank you for the moments you don’t even realize you make special. Thank you for the way you show up as you.
+        </p>
+        <p>
+          If I could wrap this page into one sentence, it would be:
+          <span class="highlight">I love you, Paney softly, proudly, and on purpose.</span>
+        </p>
+
+        <p class="lead" style="margin-top: 12px;">
+          Happy Valentine’s Day, Paney 🌷
+          I'll pray for your safety always!
+        </p>
+
+        <p class="small" style="margin-top:14px;">
+          P.S. If you smiled even once while scrolling… mission accomplished. 💖
+        </p>
+      </div>
+    </section>
+  </main>
+
+  
+
+  <script src="script.js" defer></script>
+</body>
+</html>
